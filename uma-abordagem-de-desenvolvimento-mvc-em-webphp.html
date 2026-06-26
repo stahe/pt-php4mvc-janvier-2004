@@ -12,10 +12,10 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-php4mvc-janvier-2004/uma-abordagem-de-desenvolvimento-mvc-para-webphp.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-php4mvc-janvier-2004/uma-abordagem-de-desenvolvimento-mvc-em-webphp.html">
       
       
-        <link rel="prev" href="utilizacao-da-arquitetura-mvc-em-aplicacoes-webphp.html">
+        <link rel="prev" href="utilizar-a-arquitetura-mvc-em-aplicacoes-webphp.html">
       
       
         <link rel="next" href="um-controlador-generico.html">
@@ -29,7 +29,7 @@
     
     
       
-        <title>2. Uma abordagem de desenvolvimento MVC para Web/PHP - Metodologia de desenvolvimento MVC para uma aplicação web em PHP4</title>
+        <title>2. Uma abordagem de desenvolvimento MVC em web/PHP - Metodologia de desenvolvimento MVC para uma aplicação web em PHP4</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#2-uma-abordagem-de-desenvolvimento-mvc-para-webphp" class="md-skip">
+        <a href="#2-uma-abordagem-de-desenvolvimento-mvc-em-webphp" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              2. Uma abordagem de desenvolvimento MVC para Web/PHP
+              2. Uma abordagem de desenvolvimento MVC em web/PHP
             
           </span>
         </div>
@@ -303,14 +305,14 @@
   
   
     <li class="md-nav__item">
-      <a href="utilizacao-da-arquitetura-mvc-em-aplicacoes-webphp.html" class="md-nav__link">
+      <a href="utilizar-a-arquitetura-mvc-em-aplicacoes-webphp.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    1. Utilização da arquitetura MVC em aplicações web/PHP
+    1. Utilizar a arquitetura MVC em aplicações web/PHP
   
 
     
@@ -339,14 +341,14 @@
         
       
       
-      <a href="uma-abordagem-de-desenvolvimento-mvc-para-webphp.html" class="md-nav__link md-nav__link--active">
+      <a href="uma-abordagem-de-desenvolvimento-mvc-em-webphp.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Uma abordagem de desenvolvimento MVC para Web/PHP
+    2. Uma abordagem de desenvolvimento MVC em web/PHP
   
 
     
@@ -431,35 +433,35 @@
 
 
 
-<p><a id="refheading29948107341754"></a></p>
-<h1 id="2-uma-abordagem-de-desenvolvimento-mvc-para-webphp">2. <span style="color: #365f91">Uma abordagem de desenvolvimento MVC para Web/PHP</span></h1>
-<p>Apresentamos aqui uma abordagem para o desenvolvimento de aplicações web/PHP que seguem a arquitetura MVC. O objetivo é apenas fornecer um ponto de partida. O leitor deverá adaptá-la às suas próprias preferências e necessidades.</p>
+<p><span id="refheading29948107341754" name="refheading29948107341754" class="odt-bookmark-anchor"></span></p>
+<h1 id="2-uma-abordagem-de-desenvolvimento-mvc-em-webphp">2. <span style="color: #365f91">Uma abordagem de desenvolvimento MVC em web/PHP</span></h1>
+<p>Apresentamos aqui uma abordagem para o desenvolvimento de aplicações web/PHP que respeita a arquitetura MVC. Esta abordagem serve apenas para sugerir algumas possibilidades. O leitor poderá adaptá-la ao seu gosto e às suas necessidades.</p>
 <ol>
-<li>Começaremos por definir todas as vistas da aplicação. Estas são as páginas web apresentadas ao utilizador. Adotaremos a perspetiva do utilizador ao projetar as vistas. Existem três tipos de vistas:<ul>
-<li>o <strong>formulário de entrada</strong>, que se destina a recolher informações do utilizador. Normalmente inclui um botão para enviar as informações introduzidas para o servidor.</li>
-<li><strong>A página de resposta</strong>, que serve apenas para fornecer informações ao utilizador. Esta inclui frequentemente um ou mais links que permitem ao utilizador continuar a utilizar a aplicação noutra página.</li>
-<li>a <strong>página mista</strong>: o controlador enviou ao cliente uma página contendo informações que gerou. Esta mesma página será utilizada pelo cliente para fornecer ao controlador novas informações do utilizador.</li>
+<li>Começaremos por definir todas as vistas da aplicação. Estas são as páginas web apresentadas ao utilizador. Colocar-nos-emos na perspetiva do utilizador para desenhar as vistas. Distinguem-se três tipos de vistas:<ul>
+<li>o <strong>formulário de introdução de dados</strong>, que tem como objetivo obter informações do utilizador. Este dispõe, geralmente, de um botão para enviar ao servidor as informações introduzidas.</li>
+<li>a <strong>página de resposta,</strong> que serve apenas para fornecer informações ao utilizador. Esta dispõe frequentemente de um ou mais links que permitem ao utilizador prosseguir na aplicação com outra página.</li>
+<li>a <strong>página mista</strong>: o controlador enviou ao cliente uma página com informações que ele próprio gerou. Essa mesma página servirá ao cliente para fornecer ao controlador novas informações provenientes do utilizador.</li>
 </ul>
 </li>
 </ol>
 <ol start="2">
-  <li>Cada vista irá gerar uma página PHP. Para cada uma delas:
+  <li>Cada vista dará origem a uma página PHP. Para cada uma delas:
     <ul>
-      <li>vamos projetar o layout da página
+      <li>definiremos o aspeto da página
       </li>
-      <li>determinaremos quais as partes que são dinâmicas:
+      <li>determinar-se-ão quais são as partes dinâmicas da mesma:
         <ul>
-          <li>as informações destinadas ao utilizador que devem ser fornecidas pelo controlador como parâmetros à vista PHP. Uma solução simples é a seguinte:
+          <li>as informações destinadas ao utilizador que deverão ser fornecidas pelo controlador como parâmetros à vista PHP. Uma solução simples é a seguinte:
             <ul>
-              <li>O controlador coloca as informações que pretende fornecer a uma vista V num dicionário <b>$dResponse</b>
+              <li>o controlador coloca num dicionário <b>$dReponse </b>as informações que pretende fornecer a uma vista V
               </li>
-              <li>O controlador apresenta a vista V. Se esta corresponder ao ficheiro fonte <b>V.php</b>, esta apresentação é conseguida simplesmente através da instrução<b> include V.php</b>.
+              <li>o controlador faz com que a vista V seja apresentada. Se esta corresponder ao ficheiro de origem <b>V.php</b>, esta apresentação é obtida simplesmente através da instrução <b>include V.php</b>.
               </li>
-              <li>A inclusão anterior é uma inclusão de código dentro do controlador. O dicionário <b>$dResponse </b>preenchido pelo controlador é diretamente acessível pelo código em <b>V.php</b>.
+              <li>A inclusão anterior é uma inclusão de código no controlador. O dicionário <b>$dReponse, </b>preenchido por este, é acessível diretamente através do código de <b>V.php</b>.
               </li>
             </ul>
           </li>
-          <li>Os dados de entrada que devem ser transmitidos ao programa principal para processamento. Estes dados devem fazer parte de um formulário HTML (<b>tag &lt;form&gt;</b>).
+          <li>os dados introduzidos que deverão ser transmitidos ao programa principal para processamento. Estes deverão fazer parte de um formulário HTML (<b>etiqueta &lt;form&gt;</b>).
           </li>
         </ul>
       </li>
@@ -468,27 +470,27 @@
 </ol>
 
 <ol start="3">
-  <li>Podemos esquematizar a E/S para cada vista 
+  <li>É possível esquematizar as entradas e saídas de cada vista 
   </li>
 </ol>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000037500000083B3B63FBF.png" width="443" height="65" style="display:inline-block; margin:4px;width:11.709cm;height:1.732cm;" class="odt-zoomable" data-zoom-src="images/100000000000037500000083B3B63FBF.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000037500000083B3B63FBF.png" width="443" height="66" style="display:inline-block; margin:4px;width:11.709cm;height:1.734cm;" class="odt-zoomable" data-zoom-src="images/100000000000037500000083B3B63FBF.png" /></td></tr></table>
 
 <ul>
-  <li>As entradas são os dados que o controlador deve fornecer à página PHP
+  <li>as entradas são os dados que o controlador deverá fornecer à página PHP
   </li>
-  <li>As saídas são os dados que a página PHP deve fornecer ao controlador da aplicação. Fazem parte de um formulário HTML, e o controlador irá recuperá-los utilizando uma operação como <b>$_GET[&quot;param&quot;] </b>(método GET) ou <b>$_POST[&quot;param&quot;] </b>(método POST).
+  <li>as saídas são os dados que a página PHP deverá fornecer ao controlador da aplicação. Fazem parte de um formulário HTML e o controlador irá recuperá-las através de uma operação do tipo <b>$_GET[&quot;param&quot;]</b> (método GET) ou <b>$_POST[&quot;param&quot;] </b>(método POST).
   </li>
 </ul>
 
 <ol start="4">
-  <li>Frequentemente, a página final enviada ao cliente não é uma única vista, mas uma composição de vistas. Por exemplo, a página enviada a um utilizador pode ter o seguinte aspeto:
+  <li>Frequentemente, a página final enviada ao cliente não é uma vista, mas sim uma composição de vistas. Por exemplo, a página enviada a um utilizador pode ter  a seguinte forma:
   </li>
 </ol>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000023D0000010983D41FDC.png" width="287" height="133" style="display:inline-block; margin:4px;width:7.581cm;height:3.507cm;" class="odt-zoomable" data-zoom-src="images/100000000000023D0000010983D41FDC.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000023D0000010983D41FDC.png" width="287" height="133" style="display:inline-block; margin:4px;width:7.581cm;height:3.507cm;" class="odt-zoomable" data-zoom-src="images/100000000000023D0000010983D41FDC.png" /></td></tr></table>
 
-<p>A área 1 pode ser um banner de cabeçalho, a área 2 um banner de menu e a área 3 uma área de conteúdo. Em PHP, esta composição pode ser obtida utilizando o seguinte código HTML/PHP:</p>
+<p>A zona 1 pode ser uma barra de título, a zona 2 uma barra de menu e a zona 3 uma zona de conteúdo. No PHP, esta composição pode ser obtida através do seguinte código HTML/PHP:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span><span class="cp">&lt;?php include zone1.php ?&gt;</span><span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
@@ -499,7 +501,7 @@
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Pode tornar este código dinâmico escrevendo:</p>
+<p>É possível tornar este código dinâmico escrevendo:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span><span class="cp">&lt;?php include $dReponse[&#39;urlZone1&#39;] ?&gt;</span><span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
@@ -510,23 +512,23 @@
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Esta composição de visualização pode ser o único formato da resposta enviada ao utilizador. Neste caso, cada resposta ao cliente deve definir os três URLs a carregar nas três zonas antes de apresentar a página de resposta. Podemos generalizar este exemplo imaginando que existem vários modelos possíveis para a página de resposta. A resposta ao cliente deve, portanto:</p>
+<p>Esta composição de vistas pode ser o único formato da resposta dada ao utilizador. Neste caso, cada resposta ao cliente deverá definir os três URL a carregar nas três áreas antes de apresentar a página de resposta. É possível generalizar este exemplo, imaginando que existam vários modelos possíveis para a página de resposta. A resposta ao cliente deverá, portanto:</p>
 <ul>
-  <li>determinar o modelo a utilizar
+  <li>definir o modelo a utilizar
   </li>
-  <li>determinar os elementos a incluir nela
+  <li>definir os elementos a incluir nesse modelo
   </li>
   <li>solicitar a exibição do modelo
   </li>
 </ul>
 
-<ol start="5">
-  <li>Iremos escrever o código PHP/HTML para cada modelo de resposta. O seu código é geralmente simples. O código para o exemplo acima poderia ser:
+<ol>
+  <li>Escrever-se-á o código PHP/HTML de cada modelo de resposta. O seu código é geralmente simples. O do exemplo acima poderia ser:
   </li>
 </ol>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">&lt;?php</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="c1">// initializations for testing without a controller</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="c1">// inicializações para testes sem controlador</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="o">...</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="cp">?&gt;</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="x">&lt;html&gt;</span>
@@ -547,43 +549,43 @@
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="x">  &lt;body&gt;</span>
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="x">&lt;/html&gt;</span>
 </code></pre></div>
-<p>Sempre que possível, utilizaremos uma folha de estilo para que possamos alterar a «aparência» da resposta sem ter de modificar o código PHP/HTML.</p>
+<p>Sempre que possível, utilizar-se-á uma folha de estilo para poder alterar o «aspecto» da resposta sem ter de modificar o código PHP/HTML.</p>
 <ol>
-  <li>Iremos escrever o código PHP/HTML para cada vista básica. Na maioria das vezes, assumirá a seguinte forma:
+  <li>Escrever-se-á o código PHP/HTML de cada vista elementar. Na maioria das vezes, terá a seguinte forma:
   </li>
 </ol>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">&lt;?php</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>     <span class="c1">// a few initializations may be necessary, particularly in the debugging phase</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>     <span class="c1">// eventualmente algumas inicializações, nomeadamente na fase de depuração</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="o">...</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="cp">?&gt;</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="x">&lt;balise&gt;</span>
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="x">...</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="x">         // here we&#39;ll try to minimize the php code</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="x">         // aqui procuraremos minimizar o código PHP</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="x">&lt;/balise&gt;</span>
 </code></pre></div>
-<p>Note que uma vista básica está incorporada num modelo. O seu código HTML está integrado no código do modelo. Na maioria das vezes, o modelo já inclui as tags &lt;html&gt;, &lt;head&gt; e &lt;body&gt;. Por isso, é raro encontrar estas tags numa vista básica.</p>
+<p>Note-se que uma vista elementar se integra num modelo. O seu código HTML é incorporado no código do modelo. Na maioria das vezes, este último já inclui as balizas &lt;html&gt;, &lt;head&gt; e &lt;body&gt;. Por isso, é pouco frequente encontrar estas balizas numa vista elementar.</p>
 <ol start="7">
-  <li>Podemos prosseguir para testar os vários modelos de resposta e vistas básicas
+  <li>É possível realizar testes dos diferentes modelos de resposta e vistas elementares
   </li>
 </ol>
 
 <ul>
-  <li>Cada modelo de resposta é testado. Se um modelo se chamar <b>modele1.php</b>, solicitaremos o URL<b> http://localhost/chemin/modele1.php </b>utilizando um navegador. O modelo espera valores do controlador. Aqui, chamamo-lo diretamente, em vez de o fazermos através do controlador. O modelo não receberá os parâmetros esperados. Para permitir o teste na mesma, inicializaremos manualmente os parâmetros esperados na página PHP do modelo utilizando constantes.
+  <li>Cada modelo de resposta é testado. Se um modelo se chamar <b>modele1.php</b>, aceder-se-á, através de um navegador, ao URL<b> http://localhost/chemin/modele1.php</b>. O modelo espera valores do controlador. Aqui, chamamo-lo diretamente e não através do controlador. O modelo não receberá os parâmetros esperados. Para que os testes sejam, ainda assim, possíveis, inicializaremos nós próprios, com constantes, os parâmetros esperados na página PHP do modelo.
   </li>
-  <li>Cada modelo é testado, assim como todas as vistas básicas. Este é também o momento de desenvolver os primeiros elementos das folhas de estilo utilizadas.
+  <li>Cada modelo é testado, bem como todas as vistas elementares. É também o momento de elaborar os primeiros elementos das folhas de estilo utilizadas.
   </li>
 </ul>
 
 <ol start="8">
-  <li>Em seguida, escrevemos a lógica da aplicação:
+  <li>Em seguida, escreve-se a lógica de aplicação da aplicação:
   </li>
 </ol>
 <ul>
-  <li>O controlador, ou programa principal, geralmente lida com várias ações. A ação a ser executada deve ser definida nos pedidos que recebe. Isto pode ser feito utilizando um parâmetro de pedido, ao qual chamaremos aqui de `<b>action</b>`:
+  <li>O controlador, ou programa principal, gere geralmente várias ações. É necessário que, nas solicitações que lhe chegam, a ação a realizar esteja definida. Isto pode ser feito através de um parâmetro da solicitação a que chamaremos aqui <b>«ação</b>»:
     <ul>
-      <li>se a solicitação vier de um formulário (&lt;form&gt;), este parâmetro pode ser um parâmetro oculto do formulário: 
+      <li>se a solicitação provier de um formulário (&lt;form&gt;), este parâmetro pode ser um parâmetro oculto do formulário: 
       </li>
     </ul>
   </li>
@@ -597,7 +599,7 @@
 <ul>
   <li>(continuação)
     <ul>
-      <li>Se o pedido vier de um link, pode configurá-lo da seguinte forma:
+      <li>Se o pedido provier de um link, é possível configurá-lo:
       </li>
     </ul>
   </li>
@@ -605,14 +607,14 @@
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a> <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/C/main.php?action=uneAction&quot;</span><span class="p">&gt;</span>lien<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>O controlador pode começar por ler o valor deste parâmetro e, em seguida, delegar o processamento do pedido a um módulo responsável por tratar este tipo de pedido. Aqui, partimos do princípio de que tudo é controlado por um único script chamado <strong>main.php</strong>. Se a aplicação precisar de tratar as ações <strong>action1</strong>, <strong>action2</strong>, ..., <strong>actionx</strong>, pode criar uma função para cada ação dentro do controlador. Se houver muitas ações, isto pode levar a um controlador «dinossauro». Em alternativa, pode-se criar scripts <strong>action1.php</strong>, <strong>action2.php</strong>, ..., <strong>actionx.php</strong> responsáveis por lidar com cada ação. O controlador encarregado de lidar com a ação <strong>actionx</strong> irá simplesmente carregar o código do script correspondente utilizando uma instrução como <strong>include &quot;actionx.php&quot;</strong>. A vantagem deste método é que se trabalha fora do código do controlador. Cada membro da equipa de desenvolvimento pode, assim, trabalhar no script que lida com uma ação <strong>actionx</strong> de forma relativamente independente. Incluir o código <strong>do</strong> script <strong>actionx.php</strong> no código do controlador em tempo de execução também tem a vantagem de reduzir a quantidade de código carregado na memória. Apenas o código para lidar com a ação atual é carregado. Esta inclusão de código significa que as variáveis do controlador podem entrar em conflito com as do script de ação. Veremos que podemos limitar as variáveis do controlador a algumas bem definidas, que devem então ser evitadas nos scripts.</p>
+<p>O controlador pode começar por ler o valor deste parâmetro e, em seguida, delegar o tratamento da solicitação a um módulo responsável por processar esse tipo de solicitação. Partimos aqui do pressuposto de que tudo era controlado por um único script chamado <strong>main.php</strong>. Se a aplicação tiver de processar as ações <strong>action1</strong>, <strong>action2</strong>, ..., <strong>actionx</strong>, é possível criar no controlador uma função por ação. Se houver muitas ações, pode-se acabar com um controlador «dinossauro». Também é possível criar scripts <strong>action1.php</strong>, <strong>action2.php</strong>, ...,<strong>actionx.php</strong> encarregados de processar cada uma das ações. O controlador responsável por processar a ação <strong>actionx</strong> limitar-se-á a carregar o código do script correspondente através de uma instrução do tipo <strong>include «actionx.php</strong>». A vantagem deste método é que se trabalha fora do código do controlador. Cada membro da equipa de desenvolvimento pode, assim, trabalhar no script de processamento de uma ação <strong>actionx</strong> de forma relativamente independente. A inclusão do código do script <strong>actionx.php</strong> no código do controlador no momento da execução tem também a vantagem de aliviar o código carregado na memória. Apenas o código de processamento da ação em curso é carregado. Esta inclusão de código faz com que as variáveis do controlador possam entrar em conflito com as do script da ação. Veremos que podemos garantir que as variáveis do controlador se limitem a algumas variáveis bem definidas, que deverão então ser evitadas nos scripts.</p>
 <ul>
-  <li>Procuraremos sistematicamente isolar a lógica de negócio ou o código para aceder a dados persistentes em módulos separados. O controlador atua como uma espécie de líder de equipa que recebe pedidos dos seus clientes (clientes web) e os faz executar pelas entidades mais adequadas (os módulos de negócio). Ao escrever o controlador, determinaremos a interface dos módulos de negócio a serem escritos. Isto aplica-se se esses módulos de negócio precisarem de ser construídos. Se já existirem, então o controlador adaptar-se-á à interface desses módulos existentes.
+  <li>Procure-se sistematicamente isolar o código de negócio ou o código de acesso aos dados persistentes em módulos distintos. O controlador é uma espécie de chefe de equipa que recebe pedidos dos seus clientes (clientes web) e os faz executar pelas pessoas mais adequadas (os módulos de negócio). Ao escrever o controlador, determinaremos a interface dos módulos de negócio a criar. Isto se esses módulos de negócio tiverem de ser criados. Se já existirem, então o controlador  adaptar-se-á à interface desses módulos existentes.
   </li>
 </ul>
 
-<ol>
-  <li>Iremos escrever o esqueleto dos módulos de negócio exigidos pelo controlador. Por exemplo, se o controlador utilizar um módulo<b> `getCodes` </b>que devolve um array de strings, podemos inicialmente escrever simplesmente:
+<ol start="4">
+  <li>Escrever-se-á a estrutura básica dos módulos de negócio necessários ao controlador. Por exemplo, se este utilizar um módulo <b>getCodes </b>que devolve uma tabela de cadeias de caracteres, pode bastar, numa primeira fase, escrever:
   </li>
 </ol>
 
@@ -621,19 +623,19 @@
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">}</span>
 </code></pre></div>
 <ol start="10">
-  <li>Podemos então passar a testar o controlador e os scripts PHP associados:
+  <li>Pode-se então passar aos testes do controlador e dos scripts PHP associados:
   </li>
 </ol>
 
 <ul>
-  <li>o controlador, os scripts de ação, os modelos, as visualizações e os recursos necessários à aplicação (imagens, etc.) são colocados na pasta <b>DC </b>associada ao contexto <b>C</b> da aplicação. 
+  <li>o controlador, os scripts de ação, os modelos, as vistas e os recursos necessários à aplicação (imagens, etc.) são colocados na pasta <b>DC </b>associada ao contexto <b>C </b>da aplicação. 
   </li>
-  <li>Uma vez feito isto, a aplicação é testada e os erros iniciais são corrigidos. Se <b>main.php </b>for o controlador e <b>C </b>for o contexto da aplicação, solicitaremos a URL<b> http://localhost/C/main.php</b>. No final desta fase, a arquitetura da aplicação está operacional. Esta fase de testes pode ser desafiante, dado que existem poucas ferramentas de depuração disponíveis se não estiver a utilizar ambientes de desenvolvimento avançados, que geralmente são pagos. Pode utilizar instruções<b> echo &quot;message&quot;</b>, que escrevem no fluxo HTML enviado ao cliente e, assim, aparecem na página web apresentada pelo navegador.
+  <li>Feito isto, a aplicação é testada e os primeiros erros são corrigidos. Se <b>main.php </b>for o controlador e <b>C </b>o contexto da aplicação, será solicitado o URL<b> http://localhost/C/main.php</b>. No final desta fase, a arquitetura da aplicação está operacional. Esta fase de teste pode ser delicada, tendo em conta que dispomos de poucas ferramentas de depuração se não utilizarmos ambientes de desenvolvimento avançados e, geralmente, pagos. Pode-se recorrer às instruções <b>`echo &quot;mensagem&quot;`, </b>que escrevem no fluxo HTML enviado ao cliente e que, por isso, aparecem na página web apresentada pelo navegador.
   </li>
 </ul>
 
 <ol>
-  <li>Por fim, escrevemos as classes de negócio exigidas pelo controlador. Isto envolve normalmente o desenvolvimento padrão de uma classe PHP, que é geralmente independente de qualquer aplicação web. Será primeiro testada fora deste ambiente, utilizando uma aplicação de consola, por exemplo. Assim que uma classe de negócio for escrita, integramo-la na arquitetura de implementação da aplicação web e testamos a sua integração adequada. Procedemos desta forma para cada classe de negócio.
+  <li>Por fim, escrevem-se as classes de negócio de que o controlador necessita. Trata-se, geralmente, do desenvolvimento clássico de uma classe PHP, na maioria das vezes independente de qualquer aplicação web. Esta será, em primeiro lugar, testada fora deste ambiente, por exemplo, com uma aplicação de consola. Quando uma classe de negócio estiver escrita, integra-se na arquitetura de implementação da aplicação web e testa-se a sua correta integração. Proceder-se-á assim para cada classe de negócio.
   </li>
 </ol>
 

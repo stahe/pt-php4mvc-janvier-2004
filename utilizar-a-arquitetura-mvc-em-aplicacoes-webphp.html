@@ -12,13 +12,13 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-php4mvc-janvier-2004/utilizacao-da-arquitetura-mvc-em-aplicacoes-webphp.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-php4mvc-janvier-2004/utilizar-a-arquitetura-mvc-em-aplicacoes-webphp.html">
       
       
         <link rel="prev" href="index.html">
       
       
-        <link rel="next" href="uma-abordagem-de-desenvolvimento-mvc-para-webphp.html">
+        <link rel="next" href="uma-abordagem-de-desenvolvimento-mvc-em-webphp.html">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>1. Utilização da arquitetura MVC em aplicações web/PHP - Metodologia de desenvolvimento MVC para uma aplicação web em PHP4</title>
+        <title>1. Utilizar a arquitetura MVC em aplicações web/PHP - Metodologia de desenvolvimento MVC para uma aplicação web em PHP4</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-utilizacao-da-arquitetura-mvc-em-aplicacoes-webphp" class="md-skip">
+        <a href="#1-utilizar-a-arquitetura-mvc-em-aplicacoes-webphp" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              1. Utilização da arquitetura MVC em aplicações web/PHP
+              1. Utilizar a arquitetura MVC em aplicações web/PHP
             
           </span>
         </div>
@@ -312,14 +314,14 @@
         
       
       
-      <a href="utilizacao-da-arquitetura-mvc-em-aplicacoes-webphp.html" class="md-nav__link md-nav__link--active">
+      <a href="utilizar-a-arquitetura-mvc-em-aplicacoes-webphp.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    1. Utilização da arquitetura MVC em aplicações web/PHP
+    1. Utilizar a arquitetura MVC em aplicações web/PHP
   
 
     
@@ -340,14 +342,14 @@
   
   
     <li class="md-nav__item">
-      <a href="uma-abordagem-de-desenvolvimento-mvc-para-webphp.html" class="md-nav__link">
+      <a href="uma-abordagem-de-desenvolvimento-mvc-em-webphp.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Uma abordagem de desenvolvimento MVC para Web/PHP
+    2. Uma abordagem de desenvolvimento MVC em web/PHP
   
 
     
@@ -431,38 +433,38 @@
 
 
 
-<p><a id="refheading29946107341754"></a></p>
-<h1 id="1-utilizacao-da-arquitetura-mvc-em-aplicacoes-webphp">1. <span style="color: #365f91">Utilização da arquitetura MVC em aplicações web/PHP</span></h1>
-<p>O PDF do documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQBjIcoGYSFtTZZLXBH8ziQBAaGo-4loyC30Nskiyq7MNqc?e=HVlvje">AQUI</a>|.</p>
-<p>O código do documento está disponível |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQDgz1c4n6lMQ4WX_YSZCzLsAYqKTSV5K2jUvNmleRC5GWo?e=VcZphc">AQUI</a>|.</p>
-<p>O padrão MVC (Model-View-Controller) visa separar claramente as camadas de apresentação, processamento e acesso aos dados. Uma aplicação web que siga este padrão terá a seguinte estrutura:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000400000000BB4D654A99.png" width="512" height="94" style="display:inline-block; margin:4px;width:13.547cm;height:2.475cm;" class="odt-zoomable" data-zoom-src="images/1000000000000400000000BB4D654A99.png" /></td></tr></table>
+<p><span id="refheading29946107341754" name="refheading29946107341754" class="odt-bookmark-anchor"></span></p>
+<h1 id="1-utilizar-a-arquitetura-mvc-em-aplicacoes-webphp">1. <span style="color: #365f91">Utilizar a arquitetura MVC em aplicações web/PHP</span></h1>
+<p>O PDF do documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQBjIcoGYSFtTZZLXBH8ziQBAaGo-4loyC30Nskiyq7MNqc?e=MpfJec">AQUI</a>|.</p>
+<p>Os códigos do documento estão disponíveis |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQDgz1c4n6lMQ4WX_YSZCzLsAYqKTSV5K2jUvNmleRC5GWo?e=oXoYXL">AQUI</a>|.</p>
+<p>O modelo MVC (Modelo-Vista-Controlador) visa separar claramente as camadas de apresentação, processamento e acesso aos dados. Uma aplicação web que siga este modelo será arquitetada da seguinte forma:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000400000000BB4D654A99.png" width="512" height="94" style="display:inline-block; margin:4px;width:13.547cm;height:2.475cm;" class="odt-zoomable" data-zoom-src="images/1000000000000400000000BB4D654A99.png" /></td></tr></table>
 
-<p>Essa arquitetura é frequentemente chamada de arquitetura de 3 camadas ou 3 níveis:</p>
+<p>Esta arquitetura é frequentemente designada por arquitetura de 3 camadas ou de 3 níveis:</p>
 <ul>
 <li>a interface do utilizador é a vista (V)</li>
 <li>a lógica da aplicação é o controlador (C)</li>
 <li>as fontes de dados são o modelo (M)</li>
 </ul>
-<p><strong>A interface do utilizador</strong> é frequentemente um navegador web, mas também pode ser uma aplicação autónoma que envia pedidos HTTP para o serviço web através da rede e formata os resultados que recebe. A <strong>lógica da aplicação</strong> consiste em scripts que processam os pedidos do utilizador. <strong>A fonte de dados</strong> é frequentemente uma base de dados, mas também pode ser simples ficheiros planos, um diretório LDAP, um serviço web remoto, etc. É do interesse do programador manter um elevado grau de independência entre estas três entidades, de modo a que, se uma delas mudar, as outras duas não tenham de mudar, ou apenas minimamente.</p>
-<p>A arquitetura MVC é adequada para aplicações web escritas em linguagens orientadas a objetos. A linguagem PHP (4.x) não é orientada a objetos. No entanto, é possível envidar esforços para estruturar o código e a arquitetura da aplicação de forma a alinhá-los mais estreitamente com o modelo MVC:</p>
+<p><strong>A interface do utilizador</strong> é frequentemente um navegador da Web, mas também pode ser uma aplicação autónoma que, através da rede, enviaria pedidos HTTP ao serviço Web e formataria os resultados que este lhe enviasse. A <strong>lógica da aplicação</strong> é constituída pelos scripts que processam os pedidos do utilizador. A <strong>fonte de dados</strong> é frequentemente uma base de dados, mas também pode consistir em simples ficheiros de texto, um diretório LDAP, um serviço web remoto, etc. É do interesse do programador manter uma grande independência entre estas três entidades, para que, caso uma delas mude, as outras duas não tenham de mudar, ou apenas ligeiramente.</p>
+<p>A arquitetura MVC está bem adaptada a aplicações web escritas em linguagens orientadas para objetos. A linguagem PHP (4.x) não é orientada para objetos. No entanto, é possível envidar esforços para estruturar o código e a arquitetura da aplicação, de modo a aproximá-la do modelo MVC:</p>
 <ul>
-<li>Colocaremos a lógica de negócio da aplicação em módulos separados daqueles responsáveis por gerir o diálogo pedido-resposta. A arquitetura MVC fica assim:</li>
+<li>Colocaremos a lógica de negócio da aplicação em módulos separados dos módulos responsáveis por controlar o diálogo pedido-resposta. A arquitetura MVC passa a ser a seguinte:</li>
 </ul>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000061F000001BFD28D9CBA.png" width="680" height="194" style="display:inline-block; margin:4px;width:17.999cm;height:5.135cm;" class="odt-zoomable" data-zoom-src="images/100000000000061F000001BFD28D9CBA.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000061F000001BFD28D9CBA.png" width="680" height="194" style="display:inline-block; margin:4px;width:17.999cm;height:5.135cm;" class="odt-zoomable" data-zoom-src="images/100000000000061F000001BFD28D9CBA.png" /></td></tr></table>
 
-<p>Dentro do bloco [Lógica da Aplicação], podemos distinguir:</p>
+<p>No bloco [Logique Applicative], é possível distinguir:</p>
 <ul>
-<li>o programa principal ou controlador, que funciona como ponto de entrada da aplicação.</li>
-<li>o bloco [Ações], um conjunto de scripts responsáveis pela execução das ações solicitadas pelo utilizador.</li>
-<li>o bloco [Classes de Negócio], que agrupa os módulos PHP necessários para a lógica da aplicação. Estes são independentes do cliente. Por exemplo, a função que calcula um imposto com base em determinadas informações fornecidas como parâmetros não precisa de se preocupar com a forma como essas informações foram obtidas.</li>
-<li>o bloco [Data Access Classes], que contém os módulos PHP que recuperam os dados necessários ao controlador, frequentemente dados persistentes (bases de dados, ficheiros, etc.)</li>
-<li>os geradores de visualizações que enviam visualizações como resposta ao cliente. </li>
+<li>o programa principal ou controlador, que é a porta de entrada da aplicação.</li>
+<li>o bloco [Actions], um conjunto de scripts responsáveis por executar as ações solicitadas pelo utilizador.</li>
+<li>o bloco [Classes métier], que agrupa os módulos PHP necessários à lógica da aplicação. Estes são independentes do cliente. Por exemplo, a função que permite calcular um imposto a partir de determinadas informações que lhe são fornecidas como parâmetros não precisa de se preocupar com a forma como essas informações foram obtidas.</li>
+<li>o bloco [Classes d&#x27;accès aux données], que agrupa os módulos PHP que obtêm os dados necessários ao controlador, frequentemente dados persistentes (BD, ficheiros, ...)</li>
+<li>os geradores das vistas enviadas como resposta ao cliente. </li>
 </ul>
 <p>Nos casos mais simples, a lógica da aplicação é frequentemente reduzida a dois módulos:</p>
 <ul>
-<li>o módulo [controle] que lida com a comunicação cliente-servidor: processando a solicitação, gerando várias respostas</li>
-<li>o módulo [lógica de negócio], que recebe os dados a serem processados do módulo [controlador] e fornece-lhe os resultados em troca. Este módulo [lógica de negócio] gere então o acesso aos dados persistentes.</li>
+<li>o módulo [contrôle], responsável pelo diálogo cliente-servidor: processamento da solicitação, geração das diversas respostas</li>
+<li>o módulo [métier], que recebe do módulo [contrôle] os dados a processar e lhe fornece, em troca, os resultados. Este módulo [métier] gere, então, ele próprio o acesso aos dados persistentes.</li>
 </ul>
 
 
